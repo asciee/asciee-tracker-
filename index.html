@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCIEE Tracker</title><link rel="icon" href="logo.jpg">
+<style>
+:root{--bg:#f3f4f8;--cd:#fff;--tx:#1b1d22;--mu:#6b7280;--bd:#e5e7ec;--pr:#7c3aed;--pr2:#a06cff;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--sh:0 1px 2px rgba(20,20,40,.05),0 4px 14px rgba(20,20,40,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1015;--cd:#1a1c24;--tx:#eceef2;--mu:#9aa0ac;--bd:#2a2d37;--sh:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cd);position:sticky;top:0;z-index:5;box-shadow:var(--sh)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f0a30f 0 25%,#ee2434 0 50%,#8f57f5 0 75%,#10e060 0)}
+header img{width:40px;height:40px;border-radius:50%}header b{font-size:16px}header small{display:block;color:var(--mu);font-size:11px}.sp{flex:1}
+main{max-width:940px;margin:0 auto;padding:14px 14px 96px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;position:relative;padding:8px 2px 7px;border:0;background:none;color:var(--mu);font-size:10.5px;font-weight:600;cursor:pointer}
+nav button span.i{display:block;font-size:20px;line-height:1.1;margin-bottom:1px}nav button.on{color:var(--pr)}
+nav button.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 4px 4px;background:var(--pr)}
+.bdg{position:absolute;top:3px;left:55%;background:var(--er);color:#fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;line-height:17px;padding:0 4px}
+.card{background:var(--cd);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
+.warn{border:1.5px solid var(--wa)}.alert{background:linear-gradient(135deg,#fff7e6,#ffeccc);color:#5b3a00;border:1.5px solid #f0a30f;border-radius:16px;padding:13px;margin-bottom:12px}
+@media(prefers-color-scheme:dark){.alert{background:#33260f;color:#ffe3b0}}
+h2{margin:2px 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:15px}label{display:block;font-size:12px;color:var(--mu);margin:11px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pr)}textarea{min-height:76px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.btn{padding:11px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;font-weight:700;cursor:pointer;margin-top:12px;font-size:14px}
+.btn.s{background:var(--bd);color:var(--tx)}.btn.m{padding:7px 12px;font-size:12px;margin:5px 5px 0 0}.btn.w{width:100%}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;color:#fff;background:var(--mu);vertical-align:middle}
+.Done{background:var(--ok)}.Progress,.Pending{background:var(--wa)}.Blocked,.late{background:var(--er)}.Help{background:#0891b2}.Task{background:var(--pr)}
+.ent{border-top:1px solid var(--bd);padding:11px 0}.ent:first-child{border-top:0}.mu{color:var(--mu);font-size:12px}
+.ent.Done{border-left:0}.who{display:flex;gap:10px;align-items:center}.who>div{flex:1;min-width:0}
+.av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;flex:none}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.st div{background:var(--cd);border-radius:14px;padding:10px 4px;text-align:center;font-size:11px;color:var(--mu);box-shadow:var(--sh)}.st b{font-size:21px;display:block;color:var(--tx)}
+.rev{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px}
+.hide{display:none!important}.msg{padding:50px 10px;text-align:center;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center;white-space:nowrap}td:first-child,th:first-child{text-align:left;white-space:normal}th{color:var(--mu);font-weight:600}.tw{overflow-x:auto}
+.r{color:var(--er);font-weight:700}.a{color:var(--wa);font-weight:700}.g{color:var(--ok);font-weight:700}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:9}
+.chips{overflow-x:auto;white-space:nowrap}.chips button{margin:0 6px 8px 0;padding:7px 13px;border-radius:99px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer;font-weight:600;font-size:13px}.chips .on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.week{display:flex;gap:6px;margin:6px 0 2px}.dot{flex:1;text-align:center;padding:7px 0;border-radius:10px;background:var(--bg);color:var(--mu);font-size:12px;font-weight:700}.dot.on{background:var(--ok);color:#fff}.dot.td{outline:2px solid var(--pr)}
+.hero{background:linear-gradient(135deg,#7c3aed,#ee2434 70%,#f0a30f);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}.hero small{opacity:.85}
+.note{font-size:12px;color:var(--mu);margin:0 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.login{max-width:380px;margin:40px auto;text-align:center}.login img{width:96px;height:96px;border-radius:50%;box-shadow:var(--sh)}
+</style></head><body>
+<header><img src="logo.jpg" alt=""><div><b>ASCIEE Tracker</b><small id="who"></small></div><div class="sp"></div>
+<button class="btn s m hide" id="bout">Sign out</button></header>
+<main>
+<div id="login" class="card login hide">
+<img src="logo.jpg" alt=""><h3 style="margin-top:12px">Association for Students of Communication, Instrumentation, Electricals &amp; Electronics</h3>
+<p class="mu">Sign in with your SASTRA email (@sastra.ac.in)</p>
+<button class="btn" id="bin">Sign in with Google</button><p id="lerr" style="color:var(--er);font-size:13px"></p></div>
+<div id="load" class="msg">Loading…</div>
+<div id="prof" class="card hide" style="max-width:440px;margin:20px auto"><h3>Set up your profile</h3>
+<label>Full name</label><input id="p_n" maxlength="50">
+<label>Register number</label><input id="p_r" maxlength="15">
+<div class="row"><div><label>Year</label><select id="p_y"></select></div>
+<div><label>Role</label><select id="p_ro"></select></div></div>
+<p class="mu">Core Member is active immediately. Leadership roles (Cluster Head, Secretary, Treasurer, VP, President) start after the President/VP approves your request.</p>
+<button class="btn" id="p_s">Save &amp; continue</button></div>
+<div id="app" class="hide"><div id="alerts"></div><div id="view"></div></div><nav id="nav" class="hide"></nav>
+</main><div id="toast" class="hide"></div>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyAW7D141yoFYFd2-p0mj2kFvPh9JGJKZOw",
+  authDomain: "asciee-tracker.firebaseapp.com",
+  projectId: "asciee-tracker",
+  storageBucket: "asciee-tracker.firebasestorage.app",
+  messagingSenderId: "722846609000",
+  appId: "1:722846609000:web:cf09d9aa81869495f355dd"
+};
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,deleteDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const ROLES=["Core Member","Cluster Head","Secretary","Treasurer","Vice President","President"];
+const LEADS=ROLES.slice(1),TOP=["Vice President","President"],YEARS=["2nd Year","3rd Year","4th Year"];
+const COLS=["#f0a30f","#ee2434","#8f57f5","#10b050","#0891b2"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const today=iso(new Date());
+const lastN=n=>[...Array(n)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return iso(d)});
+const CUT=lastN(60)[59];
+const ago=(d,all)=>{if(!d)return all?"never":"60d+";const n=Math.round((new Date(today)-new Date(d))/864e5);return n<=0?"today":n===1?"yesterday":n+"d ago"};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.remove("hide");setTimeout(()=>e.classList.add("hide"),3500)};
+const err=e=>{console.error(e);toast("Error: "+(e.code||e.message))};
+const opts=(a,sel)=>a.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
+const av=n=>{n=String(n||"?");let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%97;const p=n.trim().split(/\s+/);return `<span class="av" style="background:${COLS[h%COLS.length]}">${esc((p[0][0]||"?")+(p[1]?p[1][0]:"")).toUpperCase()}</span>`};
+$("p_y").innerHTML=opts(YEARS);$("p_ro").innerHTML=opts(ROLES);
+let user,me,admin=false,members=[],updates=[],tOut={},tIn={},unsubs=[],subLead=null,tab="today",bDate=today,tFilter="mine",tSort="low",loadAll=false,expd={},snooze=false;
+const isLead=()=>admin||(me&&LEADS.includes(me.role));
+const isTop=()=>admin||(me&&TOP.includes(me.role));
+const nm=id=>(members.find(m=>m.id===id)||{}).name||"Unknown";
+const show=id=>{["login","load","prof","app"].forEach(k=>$(k).classList.toggle("hide",k!==id));$("bout").classList.toggle("hide",id==="login");$("nav").classList.toggle("hide",id!=="app")};
+const done=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();render()};
+const mLabel=k=>new Date(k+"-01T00:00:00").toLocaleString("en",{month:"long",year:"numeric"});
+
+$("bin").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$("lerr").textContent=e.code);
+$("bout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];subLead=null;
+  if(!u){show("login");return}
+  if(!/@([a-z0-9-]+\.)*sastra\.ac\.in$/i.test(u.email||"")){await signOut(auth);$("lerr").textContent="Only SASTRA email IDs (@sastra.ac.in) are allowed.";show("login");return}
+  user=u;show("load");
+  try{
+    admin=(await getDoc(doc(db,"admins",u.email.toLowerCase()))).exists();
+    const m=await getDoc(doc(db,"members",u.uid));
+    if(!m.exists()){$("p_n").value=u.displayName||"";show("prof");return}
+    me={id:u.uid,...m.data()};start();
+  }catch(e){err(e);$("load").textContent="Could not connect. Check config & rules."}
+});
+$("p_s").onclick=async()=>{
+  const name=$("p_n").value.trim(),reg=$("p_r").value.trim(),want=$("p_ro").value;
+  if(!name||!reg)return toast("Enter name and register number");
+  const d={name,regNo:reg,year:$("p_y").value,role:"Core Member",requestedRole:"",email:user.email.toLowerCase()};
+  if(want!=="Core Member"){if(admin)d.role=want;else d.requestedRole=want}
+  try{await setDoc(doc(db,"members",user.uid),d);me={id:user.uid,...d};start()}catch(e){err(e)}};
+
+function start(){show("app");subscribe();build();render()}
+function subscribe(){
+  unsubs.forEach(f=>f());unsubs=[];subLead=isLead();tIn={};tOut={};
+  const U=(q,fn,ef)=>unsubs.push(onSnapshot(q,fn,ef||err));
+  const mk=s=>Object.fromEntries(s.docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+  U(collection(db,"members"),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));const m=members.find(x=>x.id===user.uid);
+    if(m){me={id:user.uid,...m};if(isLead()!==subLead){subscribe();build()}}render()});
+  const uq=!subLead?query(collection(db,"updates"),where("uid","==",user.uid)):loadAll?collection(db,"updates"):query(collection(db,"updates"),where("date",">=",CUT));
+  U(uq,s=>{updates=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  if(subLead){
+    U(collection(db,"tasks"),s=>{tOut=mk(s);render()});
+    const loc=()=>{try{expd=JSON.parse(localStorage.getItem("asciee_exp")||"{}")}catch(e){expd={}}render()};
+    U(doc(db,"settings","export"),s=>{expd=(s.exists()&&s.data().months)||{};render()},loc);
+  }else{U(query(collection(db,"tasks"),where("to","==",user.uid)),s=>{tIn=mk(s);render()});
+    U(query(collection(db,"tasks"),where("from","==",user.uid)),s=>{tOut=mk(s);render()})}}
+const tasks=()=>Object.values({...tIn,...tOut});
+function build(){
+  if(!isLead()&&(tab==="team"||tab==="track"))tab="today";
+  const t=[["today","📝","Update"],["tasks","✅","Tasks"]];if(isLead())t.push(["team","📋","Board"],["track","📊","Tracker"]);t.push(["members","👥","Members"]);
+  $("nav").innerHTML=t.map(([k,i,l])=>`<button data-t="${k}" class="${tab===k?"on":""}"><span class="i">${i}</span>${l}${k==="tasks"?'<span class="bdg hide" id="bg"></span>':""}</button>`).join("");
+  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;build();render();window.scrollTo(0,0)})}
+function dueMonth(){const n=new Date(),d=n.getDate(),last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+  const key=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
+  if(d>=last-2)return key(n.getFullYear(),n.getMonth());
+  if(d<=5){const p=new Date(n.getFullYear(),n.getMonth()-1,1);return key(p.getFullYear(),p.getMonth())}
+  return null}
+async function exportMonth(k){
+  try{const s=await getDocs(query(collection(db,"updates"),where("date",">=",k+"-01"),where("date","<=",k+"-31")));
+    const rows=[["Date","Name","Reg No","Role","Status","Hours","Update","Blocker","Plan","Remark"]].concat(s.docs.map(d=>d.data()).sort((a,b)=>a.date<b.date?-1:1).map(u=>{const m=members.find(x=>x.id===u.uid)||{};return [u.date,u.name,m.regNo,m.role,u.status,u.hours,u.did,u.blocker,u.plan,u.remark]}));
+    dl("asciee-"+k+".csv",rows);
+    const rec={by:me.name,ts:Date.now()};
+    try{await setDoc(doc(db,"settings","export"),{months:{[k]:rec}},{merge:true})}catch(e){expd[k]=rec;try{localStorage.setItem("asciee_exp",JSON.stringify(expd))}catch(x){}}
+    toast("Exported ✓ "+(s.size)+" updates");render()}catch(e){err(e)}}
+function renderAlerts(){
+  const el=$("alerts");let h="";
+  if(isLead()){const k=dueMonth();if(k&&!expd[k]&&!snooze)h=`<div class="alert"><b>📅 Month-end reminder</b><div style="font-size:13px;margin-top:3px">Please export <b>${mLabel(k)}</b> data and keep a backup (Drive/WhatsApp). Once any head exports, this reminder clears for everyone.</div><button class="btn m" id="al_x">Export ${mLabel(k)}</button><button class="btn m s" id="al_s">Later</button></div>`}
+  el.innerHTML=h;
+  if(h){$("al_x").onclick=()=>exportMonth(dueMonth());$("al_s").onclick=()=>{snooze=true;renderAlerts()}}}
+function render(){if(!me||$("app").classList.contains("hide"))return;
+  $("who").textContent=`${me.name} · ${me.role}${admin?" · Admin":""}`;
+  renderAlerts();
+  const pn=tasks().filter(x=>x.to===user.uid&&x.status!=="Done").length,bg=$("bg");if(bg){bg.textContent=pn;bg.classList.toggle("hide",!pn)}
+  const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$("view").contains(a))return;
+  ({today:vToday,tasks:vTasks,team:vTeam,track:vTrack,members:vMembers})[tab]()}
+const pill=(c,t)=>`<span class="pill ${c}">${esc(t)}</span>`;
+const stc=s=>s==="In Progress"?"Progress":s;
+const dl=(name,rows)=>{const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download=name;a.click()};
+const histNote=()=>`<div class="note">${loadAll?"✅ Showing full history":"Showing last 60 days"}${loadAll?"":' <button class="btn m s" id="lh" style="margin:0">Load full history</button>'}</div>`;
+const bindHist=()=>{const b=$("lh");if(b)b.onclick=()=>{loadAll=true;toast("Loading full history…");subscribe()}};
+
+function vToday(){
+  const mine=updates.filter(u=>u.uid===user.uid).sort((a,b)=>a.date<b.date?1:-1),t=mine.find(u=>u.date===today)||{};
+  const set=new Set(mine.map(u=>u.date));let streak=0;for(const d of lastN(60)){if(set.has(d))streak++;else if(d!==today)break}
+  const pend=tasks().filter(x=>x.to===user.uid&&x.status!=="Done").length;
+  const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  const rq=me.requestedRole&&me.requestedRole!==me.role?`<div class="card warn">⏳ Your request for <b>${esc(me.requestedRole)}</b> is waiting for approval by the President/VP. You can use the app as ${esc(me.role)} meanwhile.</div>`:"";
+  const wk=lastN(7).reverse().map(d=>`<span class="dot ${set.has(d)?"on":""} ${d===today?"td":""}">${"SMTWTFS"[new Date(d+"T00:00:00").getDay()]}</span>`).join("");
+  $("view").innerHTML=rq+`<div class="hero"><small>${gr},</small><h2 style="margin:0">${esc((me.name||"").split(" ")[0])} 👋</h2><small>${t.did?"Today's update is in. Nice work!":"You haven't posted today's update yet."}</small></div>
+  <div class="st"><div><b>🔥${streak}</b>streak</div><div><b>${lastN(7).filter(d=>set.has(d)).length}/7</b>this week</div><div><b>${mine.length}</b>total</div><div><b>${pend}</b>tasks due</div></div>
+  <div class="card"><h3>This week</h3><div class="week">${wk}</div></div>
+  <div class="card"><h3>Today's update · ${today}</h3><label>What did you work on?</label><textarea id="f_d" placeholder="1–3 lines">${esc(t.did)}</textarea>
+  <div class="row"><div><label>Status</label><select id="f_s">${opts(["Done","In Progress","Blocked"],t.status)}</select></div>
+  <div><label>Hours (optional)</label><input id="f_h" type="number" min="0" max="16" step="0.5" value="${esc(t.hours)}"></div></div>
+  <label>Blockers / help needed (optional)</label><input id="f_b" value="${esc(t.blocker)}">
+  <label>Plan for tomorrow (optional)</label><input id="f_p" value="${esc(t.plan)}">
+  <button class="btn w" id="f_go">${t.did?"Update entry":"Submit update"}</button></div>
+  <div class="card"><h3>Recent updates</h3>${mine.slice(0,10).map(ent).join("")||'<div class="mu">Nothing yet. Post your first update above.</div>'}</div>`;
+  $("f_go").onclick=async()=>{const did=$("f_d").value.trim();if(!did)return toast("Write what you did");
+    const d={uid:user.uid,date:today,name:me.name,did,status:$("f_s").value,hours:$("f_h").value,blocker:$("f_b").value.trim(),plan:$("f_p").value.trim(),ts:Date.now()};
+    if(t.remark){d.remark=t.remark;d.reviewed=!!t.reviewed;if(t.reviewer)d.reviewer=t.reviewer}
+    try{await setDoc(doc(db,"updates",user.uid+"_"+today),d);toast("Saved ✓");done()}catch(e){err(e)}}}
+const ent=u=>`<div class="ent"><span class="mu">${esc(u.date)}</span> ${pill(stc(u.status),u.status)}${u.hours?` <span class="mu">${esc(u.hours)}h</span>`:""}<div>${esc(u.did)}</div>${u.blocker?`<div class="mu">⚠ ${esc(u.blocker)}</div>`:""}${u.plan?`<div class="mu">Next: ${esc(u.plan)}</div>`:""}${u.remark?`<div class="rev">💬 ${esc(u.remark)}${u.reviewer?` — ${esc(u.reviewer)}`:""}</div>`:""}</div>`;
+
+function vTasks(){
+  const all=tasks().sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1);
+  const F={mine:x=>x.to===user.uid&&x.status!=="Done",by:x=>x.from===user.uid&&x.status!=="Done",all:x=>x.status!=="Done",done:x=>x.status==="Done"};
+  const list=all.filter(F[tFilter]||F.mine);
+  const others=members.filter(m=>m.id!==user.uid).sort((a,b)=>a.name.localeCompare(b.name));
+  $("view").innerHTML=`<div class="chips">${[["mine","Pending for me"],["by","I assigned"],...(isLead()?[["all","All pending"]]:[]),["done","Completed"]].map(([k,l])=>`<button data-f="${k}" class="${tFilter===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="card">${list.map(tk).join("")||'<div class="msg" style="padding:24px">Nothing here 🎉</div>'}</div>
+  <div class="card"><h3>➕ Assign a task / ask for help</h3>
+  <div class="row"><div><label>Type</label><select id="k_t"><option value="Task">Assign a task</option><option value="Help">Ask for help</option></select></div>
+  <div><label>To</label><select id="k_to">${others.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.role)})</option>`).join("")}</select></div></div>
+  <label>Title</label><input id="k_ti" maxlength="100"><label>Details (optional)</label><textarea id="k_d"></textarea>
+  <label>Due date (optional)</label><input id="k_du" type="date" min="${today}"><button class="btn w" id="k_go">Send</button></div>`;
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{tFilter=b.dataset.f;vTasks()});
+  $("k_go").onclick=async()=>{const ti=$("k_ti").value.trim(),to=$("k_to").value;if(!ti||!to)return toast("Add title and recipient");
+    try{await addDoc(collection(db,"tasks"),{type:$("k_t").value,title:ti,desc:$("k_d").value.trim(),from:user.uid,to,due:$("k_du").value,status:"Pending",ts:Date.now()});toast("Sent ✓");$("k_ti").value="";$("k_d").value="";done()}catch(e){err(e)}};
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>setT(b.dataset.id,{status:b.dataset.s}));
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this?"))try{await deleteDoc(doc(db,"tasks",b.dataset.del))}catch(e){err(e)}})}
+const setT=async(id,d)=>{try{await updateDoc(doc(db,"tasks",id),d)}catch(e){err(e)}};
+function tk(x){const late=x.due&&x.status!=="Done"&&x.due<today;
+  return `<div class="ent">${pill(x.type,x.type==="Help"?"Help request":"Task")} ${pill(stc(x.status),x.status)} ${late?pill("late","Overdue"):""}<div><b>${esc(x.title)}</b></div>
+  <div class="mu">${esc(nm(x.from))} → ${esc(nm(x.to))}${x.due?" · due "+esc(x.due):""}</div>${x.desc?`<div>${esc(x.desc)}</div>`:""}
+  ${x.status==="Pending"?`<button class="btn m" data-id="${x.id}" data-s="In Progress">Start</button>`:""}${x.status!=="Done"?`<button class="btn m" data-id="${x.id}" data-s="Done">Mark done</button>`:`<button class="btn m s" data-id="${x.id}" data-s="Pending">Reopen</button>`}
+  ${x.from===user.uid||isTop()?`<button class="btn m s" data-del="${x.id}">Delete</button>`:""}</div>`}
+
+function vTeam(){
+  const ds=updates.filter(u=>u.date===bDate),by=Object.fromEntries(ds.map(u=>[u.uid,u]));
+  const miss=members.filter(m=>!by[m.id]);
+  let h=`<div class="card"><label style="margin-top:0">Date</label><input type="date" id="bd" value="${bDate}" max="${today}"></div>`+histNote()+
+  `<div class="st"><div><b>${members.length-miss.length}/${members.length}</b>submitted</div><div><b>${miss.length}</b>missing</div><div><b>${ds.filter(u=>u.status==="Blocked").length}</b>blocked</div><div><b>${ds.filter(u=>!u.reviewed).length}</b>to review</div></div>`;
+  if(miss.length)h+=`<div class="card warn"><h3>Not submitted (${miss.length})</h3><div class="mu" style="font-size:13px">${miss.map(m=>esc(m.name)+" ("+esc(m.role)+")").join(", ")}</div></div>`;
+  [...ROLES].reverse().forEach(r=>{const ms=members.filter(m=>m.role===r&&by[m.id]).sort((a,b)=>a.name.localeCompare(b.name));if(!ms.length)return;
+    h+=`<div class="card"><h3>${esc(r)}${r==="Core Member"?"s":""}</h3>`;
+    ms.forEach(m=>{const u=by[m.id];h+=`<div class="ent"><div class="who">${av(m.name)}<div><b>${esc(m.name)}</b> ${pill(stc(u.status),u.status)}${u.hours?` <span class="mu">${esc(u.hours)}h</span>`:""}<div class="mu">${esc(m.year)} · ${esc(m.regNo)}</div></div></div><div style="margin-top:6px">${esc(u.did)}</div>${u.blocker?`<div class="mu">⚠ ${esc(u.blocker)}</div>`:""}${u.plan?`<div class="mu">Next: ${esc(u.plan)}</div>`:""}
+    <div style="display:flex;gap:6px;margin-top:6px"><input data-r="${u.id}" placeholder="Add a remark" value="${esc(u.remark)}"><button class="btn m" style="white-space:nowrap" data-ok="${u.id}">${u.reviewed?"✓ Reviewed":"Review"}</button></div></div>`});h+="</div>"});
+  if(!ds.length)h+=`<div class="card msg">No updates on this date.</div>`;
+  $("view").innerHTML=h;bindHist();
+  $("bd").onchange=e=>{bDate=e.target.value||today;if(bDate<CUT&&!loadAll){loadAll=true;toast("Loading older history…");subscribe()}vTeam()};
+  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=document.querySelector(`[data-r="${b.dataset.ok}"]`).value.trim();
+    try{await updateDoc(doc(db,"updates",b.dataset.ok),{remark:r,reviewed:true,reviewer:me.name});done()}catch(e){err(e)}})}
+
+function vTrack(){
+  const d7=lastN(7),d30=lastN(30),T=tasks();
+  const rows=members.map(m=>{const us=updates.filter(u=>u.uid===m.id),ds=us.map(u=>u.date).sort(),open=T.filter(t=>t.to===m.id&&t.status!=="Done");
+    return {m,last:ds[ds.length-1]||"",c7:us.filter(u=>d7.includes(u.date)).length,c30:us.filter(u=>d30.includes(u.date)).length,open:open.length,late:open.filter(t=>t.due&&t.due<today).length}});
+  rows.sort((a,b)=>tSort==="name"?a.m.name.localeCompare(b.m.name):tSort==="high"?b.c7-a.c7:a.c7-b.c7);
+  const cl=n=>n>=5?"g":n>=3?"a":"r",days=d7.slice().reverse(),d3=lastN(3)[2];
+  $("view").innerHTML=histNote()+`<div class="chips">${[["low","Least active first"],["high","Most active first"],["name","Name"]].map(([k,l])=>`<button data-so="${k}" class="${tSort===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="card"><h3>📊 Member tracker</h3><div class="tw"><table><tr><th>Member</th><th>Last</th><th>7d</th><th>30d</th><th>Open</th><th>Late</th></tr>`+
+  rows.map(r=>`<tr><td><div class="who">${av(r.m.name)}<div><b>${esc(r.m.name)}</b><div class="mu">${esc(r.m.role)} · ${esc(r.m.year)}</div></div></div></td><td class="${r.last&&r.last>=d3?"g":"r"}">${ago(r.last,loadAll)}</td><td class="${cl(r.c7)}">${r.c7}/7</td><td>${r.c30}/30</td><td>${r.open}</td><td class="${r.late?"r":""}">${r.late}</td></tr>`).join("")+`</table></div></div>
+  <div class="card"><h3>Last 7 days</h3><div class="tw"><table><tr><th>Member</th>${days.map(d=>`<th>${d.slice(5)}</th>`).join("")}</tr>`+
+  rows.map(r=>`<tr><td>${esc(r.m.name)}</td>`+days.map(d=>{const u=updates.find(x=>x.uid===r.m.id&&x.date===d);return `<td>${u?(u.status==="Blocked"?"⚠️":"✅"):"·"}</td>`}).join("")+`</tr>`).join("")+`</table></div></div>
+  <div class="card"><h3>💾 Backup &amp; export</h3><div class="mu">Exports download as CSV files you can keep in Drive.</div>
+  <button class="btn m" id="x1">Full history (all updates)</button><button class="btn m s" id="x3">This month</button><button class="btn m s" id="x2">Summary</button><button class="btn m s" id="x4">All tasks</button></div>`;
+  bindHist();
+  document.querySelectorAll("[data-so]").forEach(b=>b.onclick=()=>{tSort=b.dataset.so;vTrack()});
+  $("x1").onclick=async()=>{try{const s=await getDocs(collection(db,"updates"));
+    dl("asciee-full-history.csv",[["Date","Name","Reg No","Role","Status","Hours","Update","Blocker","Plan","Remark"]].concat(s.docs.map(d=>d.data()).sort((a,b)=>a.date<b.date?-1:1).map(u=>{const m=members.find(x=>x.id===u.uid)||{};return [u.date,u.name,m.regNo,m.role,u.status,u.hours,u.did,u.blocker,u.plan,u.remark]})));toast("Exported "+s.size+" updates")}catch(e){err(e)}};
+  $("x3").onclick=()=>exportMonth(today.slice(0,7));
+  $("x2").onclick=()=>dl("asciee-summary.csv",[["Name","Reg No","Role","Year","Last update","Last 7 days","Last 30 days","Open tasks","Overdue"]].concat(rows.map(r=>[r.m.name,r.m.regNo,r.m.role,r.m.year,r.last,r.c7,r.c30,r.open,r.late])));
+  $("x4").onclick=()=>dl("asciee-tasks.csv",[["Type","Title","From","To","Due","Status","Details"]].concat(tasks().map(t=>[t.type,t.title,nm(t.from),nm(t.to),t.due,t.status,t.desc])))}
+
+function vMembers(){
+  const pend=members.filter(m=>m.requestedRole&&m.requestedRole!==m.role);
+  let h=`<div class="card"><h3>My profile</h3><label>Name</label><input id="e_n" value="${esc(me.name)}"><label>Register number</label><input id="e_r" value="${esc(me.regNo)}">
+  <div class="row"><div><label>Year</label><select id="e_y">${opts(YEARS,me.year)}</select></div><div><label>Role</label><select id="e_ro">${opts(ROLES,me.requestedRole||me.role)}</select></div></div>
+  <button class="btn w" id="e_s">Save profile</button></div>`;
+  if(isTop()&&pend.length)h+=`<div class="card warn"><h3>Role requests (${pend.length})</h3>`+pend.map(m=>`<div class="ent"><div class="who">${av(m.name)}<div><b>${esc(m.name)}</b><div class="mu">${esc(m.regNo)} · ${esc(m.year)} · now ${esc(m.role)}</div></div></div><div style="margin-top:4px">Wants: ${pill("Task",m.requestedRole)}</div><button class="btn m" data-ap="${m.id}">Approve</button><button class="btn m s" data-no="${m.id}">Decline</button></div>`).join("")+`</div>`;
+  h+=`<div class="card"><h3>${members.length} members</h3>`+members.slice().sort((a,b)=>ROLES.indexOf(b.role)-ROLES.indexOf(a.role)||a.name.localeCompare(b.name)).map(m=>`<div class="ent"><div class="who">${av(m.name)}<div><b>${esc(m.name)}</b> ${pill("Task",m.role)}<div class="mu">${esc(m.regNo)} · ${esc(m.year)}</div></div></div>${isTop()?`<select data-role="${m.id}" style="margin-top:6px">${opts(ROLES,m.role)}</select>`:""}</div>`).join("")+`</div>`;
+  $("view").innerHTML=h;
+  $("e_s").onclick=async()=>{const name=$("e_n").value.trim(),reg=$("e_r").value.trim(),want=$("e_ro").value;if(!name||!reg)return toast("Enter name and register number");
+    const d={name,regNo:reg,year:$("e_y").value};
+    if(want!==me.role){if(isTop()){d.role=want;d.requestedRole=""}else d.requestedRole=want}else d.requestedRole="";
+    try{await updateDoc(doc(db,"members",user.uid),d);toast(d.requestedRole?"Saved. Role request sent ✓":"Saved ✓");build();done()}catch(e){err(e)}};
+  document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=async()=>{const m=members.find(x=>x.id===b.dataset.ap);try{await updateDoc(doc(db,"members",m.id),{role:m.requestedRole,requestedRole:""});toast("Approved ✓")}catch(e){err(e)}});
+  document.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"members",b.dataset.no),{requestedRole:""});toast("Declined")}catch(e){err(e)}});
+  document.querySelectorAll("[data-role]").forEach(s=>s.onchange=()=>updateDoc(doc(db,"members",s.dataset.role),{role:s.value,requestedRole:""}).then(()=>{toast("Role updated");done()}).catch(err))}
+</script></body></html>
